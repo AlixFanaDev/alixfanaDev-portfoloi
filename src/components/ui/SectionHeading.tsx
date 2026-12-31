@@ -1,6 +1,7 @@
 import { Reveal } from '@/components/ui/Reveal'
 
 interface SectionHeadingProps {
+  id?: string
   eyebrow: string
   title: string
   description?: string
@@ -8,6 +9,7 @@ interface SectionHeadingProps {
 }
 
 export function SectionHeading({
+  id,
   eyebrow,
   title,
   description,
@@ -25,7 +27,7 @@ export function SectionHeading({
         </span>
       </Reveal>
       <Reveal delay={0.08}>
-        <h2 className="text-3xl leading-tight font-semibold tracking-tight sm:text-4xl md:text-[2.75rem]">
+        <h2 id={id} className="text-3xl leading-tight font-semibold tracking-tight sm:text-4xl md:text-[2.75rem]">
           {title}
         </h2>
       </Reveal>

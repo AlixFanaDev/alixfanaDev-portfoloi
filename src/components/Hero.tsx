@@ -11,7 +11,7 @@ import { useRef } from 'react'
 
 import { GithubIcon, LinkedinIcon } from '@/components/icons/Brand'
 import { Typewriter } from '@/components/ui/Typewriter'
-import heroImage from '@/assets/Hero.png'
+
 import { heroRoles } from '@/data/content'
 import { profile } from '@/data/profile'
 import { useI18n } from '@/i18n/useI18n'
@@ -111,7 +111,7 @@ export function Hero() {
               <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>
             <a
-              href="#experience"
+              href="#projects"
               className="inline-flex items-center gap-2 rounded-full border border-white/12 bg-white/4 px-5 py-3 text-sm font-semibold text-white transition-colors duration-300 hover:border-sand-400/40 hover:bg-white/8"
             >
               {t.cta.viewWork}
@@ -142,7 +142,7 @@ export function Hero() {
             </span>
             <span className="inline-flex items-center gap-2">
               <MapPin className="h-4 w-4 text-sand-300" />
-              {`${profile.city}, ${profile.country}`}
+              {t.hero.basedIn}
             </span>
             <span className="flex items-center gap-3">
               <a
@@ -198,9 +198,9 @@ export function Hero() {
             <div className="surface relative overflow-hidden rounded-3xl p-1.5 shadow-2xl shadow-black/50">
               <div className="relative overflow-hidden rounded-[1.35rem] bg-gradient-to-b from-ink-800 to-ink-950">
                 <img
-                  src={heroImage}
+                  src="/abdelali.webp" fetchPriority="high"
                   alt={`${profile.firstName} ${profile.lastName}`}
-                  className="h-[31rem] w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] sm:h-[35rem]"
+                  className="aspect-square w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] lg:aspect-[4/5]"
                 />
                 <div
                   aria-hidden
@@ -247,7 +247,7 @@ export function Hero() {
               </div>
             </div>
 
-            <motion.div
+            <motion.a href={`mailto:${profile.email}`}
               animate={reduceMotion ? undefined : { y: [0, -12, 0] }}
               transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
               className="absolute -bottom-5 -left-3 flex items-center gap-3 rounded-2xl border border-white/10 bg-ink-900/90 px-4 py-3 shadow-xl shadow-black/40 backdrop-blur-md sm:-left-6"
@@ -263,13 +263,13 @@ export function Hero() {
                   {profile.email}
                 </span>
               </span>
-            </motion.div>
+            </motion.a>
           </div>
         </motion.div>
       </motion.div>
 
       <motion.a
-        href="#about"
+        href="#projects"
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 1.1, duration: 0.6 }}

@@ -11,14 +11,14 @@ export function Skills() {
 
   return (
     <Section id="skills">
-      <SectionHeading
+      <SectionHeading id="skills-title"
         eyebrow={t.sections.skills}
         title={t.headings.skills.title}
         description={t.headings.skills.body}
       />
 
-      <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-        {skillGroups.map((group, index) => {
+      <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 ">
+        {skillGroups.filter(group => !['skills.office','skills.pm'].includes(group.labelKey)).map((group, index) => {
           const a = accents[group.accent] ?? accents.sand
           const label = t.labels.skills[group.labelKey.replace('skills.', '')] ?? group.labelKey
 

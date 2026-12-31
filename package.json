@@ -10,6 +10,8 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@fontsource-variable/inter": "^6.0.2",
+    "@fontsource-variable/space-grotesk": "^6.0.2",
     "@tailwindcss/vite": "^4.3.3",
     "framer-motion": "^13.3.0",
     "lucide-react": "^1.46.0",

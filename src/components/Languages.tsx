@@ -28,19 +28,19 @@ export function Languages() {
 
   return (
     <Section id="languages">
-      <SectionHeading
+      <SectionHeading id="languages-title"
         eyebrow={t.sections.languages}
         title={t.headings.languages.title}
         description={t.headings.languages.body}
       />
 
-      <div className="mt-12 grid gap-6 lg:grid-cols-2">
+      <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Reveal delay={0.1}>
           <div className="space-y-3">
             {languages.map((lang) => (
               <div
                 key={lang.name.fr}
-                className="surface flex items-center justify-between gap-4 rounded-2xl px-5 py-4"
+                className="surface flex flex-wrap items-center justify-between gap-4 rounded-2xl px-5 py-4"
               >
                 <div className="flex items-center gap-3">
                   <Globe className="h-4 w-4 text-sand-300" />
@@ -49,7 +49,7 @@ export function Languages() {
                       {tr(lang.name)}
                     </span>
                     {lang.native ? (
-                      <span className="ml-2 rounded-full border border-sand-400/20 bg-sand-400/10 px-2 py-0.5 text-[0.65rem] font-medium text-sand-300">
+                      <span className="ml-2 inline-block rounded-full border border-sand-400/20 bg-sand-400/10 px-2 py-0.5 text-[0.65rem] font-medium text-sand-300">
                         {t.labels.native}
                       </span>
                     ) : null}
@@ -64,7 +64,7 @@ export function Languages() {
           </div>
         </Reveal>
 
-        <Reveal delay={0.2} direction="left">
+        <Reveal delay={0.2} direction="up">
           <div className="flex flex-col gap-4">
             <span className="inline-flex items-center gap-2 text-xs tracking-[0.16em] text-ink-500 uppercase">
               <Heart className="h-3.5 w-3.5 text-ember-400" />

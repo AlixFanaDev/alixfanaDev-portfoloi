@@ -1,3 +1,4 @@
+import { Brief } from './Portfolio'
 import { ArrowUpRight, Mail, Phone, MapPin } from 'lucide-react'
 
 import { Reveal } from '@/components/ui/Reveal'
@@ -6,7 +7,7 @@ import { SectionHeading } from '@/components/ui/SectionHeading'
 import { profile } from '@/data/profile'
 import { useI18n } from '@/i18n/useI18n'
 
-export function Contact() {
+export function Contact({ service, setService }: { service: number; setService: (index: number) => void }) {
   const { t } = useI18n()
 
   const channels = [
@@ -27,7 +28,7 @@ export function Contact() {
     {
       icon: MapPin,
       label: profile.city,
-      value: profile.country,
+      value: t.hero.basedIn.split(", ").pop(),
       href: profile.mapUrl,
       accent: 'text-violet-300',
       external: true,
@@ -36,7 +37,7 @@ export function Contact() {
 
   return (
     <Section id="contact">
-      <SectionHeading
+      <SectionHeading id="contact-title"
         eyebrow={t.sections.contact}
         title={t.headings.contact.title}
         description={t.headings.contact.body}
@@ -56,7 +57,7 @@ export function Contact() {
               >
                 <ch.icon className="h-5 w-5" />
               </span>
-              <div className="flex-1">
+              <div className="min-w-0 flex-1 wrap-anywhere">
                 <span className="text-xs tracking-wide text-ink-500 uppercase">
                   {ch.label}
                 </span>
@@ -68,6 +69,7 @@ export function Contact() {
         ))}
       </div>
 
+      <Brief service={service} setService={setService} />
       <Reveal delay={0.35}>
         <div className="mt-8 flex flex-wrap gap-3">
           <a

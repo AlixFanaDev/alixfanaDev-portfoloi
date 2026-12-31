@@ -11,7 +11,7 @@ export function Experience() {
 
   return (
     <Section id="experience">
-      <SectionHeading
+      <SectionHeading id="experience-title"
         eyebrow={t.sections.experience}
         title={t.headings.experience.title}
         description={t.headings.experience.body}

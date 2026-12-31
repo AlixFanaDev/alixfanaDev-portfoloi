@@ -1,5 +1,7 @@
 /** Single source of truth for in-page anchors (nav + section ids). */
 export const sections = [
+  { id: 'projects', key: 'projects' },
+  { id: 'services', key: 'services' },
   { id: 'about', key: 'about' },
   { id: 'experience', key: 'experience' },
   { id: 'skills', key: 'skills' },

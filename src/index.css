@@ -4,36 +4,40 @@
 /*  Design tokens                                                             */
 /* -------------------------------------------------------------------------- */
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
+  --color-white: #f0ebe1;
+  --color-violet-500: #6d7564;
+  --color-violet-300: #bdc8ae;
+  --font-sans:
+    'Inter Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI',
     sans-serif;
-  --font-display: 'Sora', var(--font-sans);
+  --font-display: 'Space Grotesk Variable', var(--font-sans);
 
-  /* Warm "Sahara sunset" accent ramp */
+  /* ALIXFANA accent ramp */
   --color-sand-50: #fff8ed;
   --color-sand-100: #ffefd4;
   --color-sand-200: #ffdba8;
-  --color-sand-300: #ffc46b;
-  --color-sand-400: #ffab3d;
-  --color-sand-500: #fb8f1a;
+  --color-sand-300: #e3c299;
+  --color-sand-400: #c69b70;
+  --color-sand-500: #ab835c;
   --color-sand-600: #ec6f0c;
   --color-sand-700: #c4520c;
   --color-sand-800: #9c4012;
   --color-sand-900: #7e3712;
 
-  --color-ember-400: #ff8a6b;
-  --color-ember-500: #ff6a4d;
-  --color-ember-600: #f0472f;
+  --color-ember-400: #e2bf96;
+  --color-ember-500: #c69b70;
+  --color-ember-600: #9e784f;
 
-  --color-ink-50: #f6f6f8;
-  --color-ink-100: #e6e6ee;
-  --color-ink-200: #c9c9d6;
-  --color-ink-300: #a6a6bd;
-  --color-ink-400: #8b8ba3;
-  --color-ink-500: #6a6a82;
-  --color-ink-700: #2a2a38;
-  --color-ink-800: #17171f;
-  --color-ink-900: #0d0d14;
-  --color-ink-950: #07070b;
+  --color-ink-50: #f0ebe1;
+  --color-ink-100: #ede8df;
+  --color-ink-200: #d5d1c9;
+  --color-ink-300: #c9c5bc;
+  --color-ink-400: #b3afa6;
+  --color-ink-500: #aba89f;
+  --color-ink-700: #373630;
+  --color-ink-800: #262621;
+  --color-ink-900: #1d1d1a;
+  --color-ink-950: #161616;
 
   --animate-float: float 7s ease-in-out infinite;
   --animate-marquee: marquee 38s linear infinite;
@@ -184,18 +188,17 @@
       100deg,
       var(--color-sand-300),
       var(--color-ember-500) 55%,
-      #b06bff
+      #edcfab
     );
   }
 
   .surface {
-    background:
-      linear-gradient(
-        160deg,
-        --alpha(white / 6%),
-        --alpha(white / 1.5%) 45%,
-        transparent
-      );
+    background: linear-gradient(
+      160deg,
+      --alpha(white / 6%),
+      --alpha(white / 1.5%) 45%,
+      transparent
+    );
     border: 1px solid --alpha(white / 8%);
     backdrop-filter: blur(12px);
   }
@@ -219,7 +222,11 @@
       linear-gradient(--alpha(white / 4%) 1px, transparent 1px),
       linear-gradient(90deg, --alpha(white / 4%) 1px, transparent 1px);
     background-size: 64px 64px;
-    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 35%, transparent 75%);
+    mask-image: radial-gradient(
+      ellipse 80% 60% at 50% 0%,
+      black 35%,
+      transparent 75%
+    );
   }
 
   .grain::before {
@@ -249,12 +256,171 @@
     width: 100%;
     transform: scaleX(0);
     transform-origin: right;
-    background: linear-gradient(90deg, var(--color-sand-400), var(--color-ember-500));
+    background: linear-gradient(
+      90deg,
+      var(--color-sand-400),
+      var(--color-ember-500)
+    );
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .link-underline:hover::after {
     transform: scaleX(1);
     transform-origin: left;
+  }
+}
+
+.portfolio-grid,
+.offers,
+#brief form {
+  display: grid;
+  gap: 2.8rem 2rem;
+  margin-top: 2.5rem;
+}
+.portfolio-grid article,
+.offers article {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+.work-photo {
+  width: 100%;
+  aspect-ratio: 1.62;
+  overflow: hidden;
+  border-radius: 1.4rem;
+  margin-bottom: 1.6rem;
+  position: relative;
+  background: #f0ebe1;
+  display: grid;
+  place-items: center;
+}
+.work-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  transition: transform 0.5s;
+}
+.work-photo[data-image='bafana.webp'] img {
+  width: 74%;
+  object-fit: contain;
+}
+.work-photo[data-image='grid.webp'] img {
+  object-position: 50% 48%;
+  transform: rotate(-9deg) scale(1.12);
+}
+.work-photo em {
+  position: relative;
+  color: #f0ebe1;
+  font:
+    italic clamp(2rem, 5vw, 4.5rem) Georgia,
+    serif;
+  letter-spacing: -0.055em;
+}
+.portfolio-grid article:hover img {
+  scale: 1.04;
+}
+:is(.portfolio-grid, .offers, .trip) small {
+  color: #e3c299;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+}
+:is(.portfolio-grid, .offers, .trip, #brief) h3 {
+  font-size: clamp(1.45rem, 2vw, 1.9rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  margin: 0.65rem 0 1rem;
+}
+:is(.offers, .portfolio-grid, #brief) p {
+  line-height: 1.7;
+  color: #c9c5bc;
+  margin-bottom: 1rem;
+}
+:is(.offers, .portfolio-grid) article :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: #e3c299;
+  min-height: 44px;
+  font-weight: 500;
+  margin-top: auto;
+}
+.portfolio-grid svg {
+  width: 18px;
+}
+:is(.offers, .portfolio-grid, #brief) a:hover,
+.portfolio-grid button:hover {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+#services {
+  background: #292d26;
+}
+.offers article {
+  border-top: 1px solid #f0ebe150;
+  padding-top: 1.5rem;
+}
+.trip,
+#brief {
+  border-radius: 1.6rem;
+  background: #21211f;
+  color: #f0ebe1;
+  padding: clamp(1.2rem, 4vw, 3rem);
+  border: 1px solid #ffffff21;
+}
+.trip {
+  width: min(92vw, 540px);
+  max-height: 88dvh;
+  margin: auto;
+  overscroll-behavior: contain;
+}
+.trip::backdrop {
+  background: #000b;
+}
+.trip label {
+  display: block;
+  margin-bottom: 0.75rem;
+}
+#brief {
+  scroll-margin-top: 6rem;
+  margin-top: 2rem;
+}
+#brief form {
+  gap: 1rem;
+  margin-top: 1rem;
+}
+:is(#brief, .trip) :is(input, textarea, select) {
+  display: block;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  padding: 0.8rem;
+  margin-top: 0.4rem;
+  background: #161616;
+  color: #f0ebe1;
+  border: 1px solid #ffffff45;
+  border-radius: 0.7rem;
+  color-scheme: dark;
+}
+#brief label {
+  min-width: 0;
+}
+#brief button:disabled {
+  opacity: 0.65;
+}
+@media (min-width: 740px) {
+  .portfolio-grid,
+  #brief form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .offers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .portfolio-grid article:hover img {
+    scale: 1;
   }
 }

@@ -3,7 +3,7 @@ import type { Locale, UiDictionary } from '@/types'
 export const ui: Record<Locale, UiDictionary> = {
   fr: {
     nav: {
-      home: 'Accueil',
+      home: 'Accueil', projects: 'Projets', services: 'Services',
       about: 'À propos',
       experience: 'Expérience',
       skills: 'Compétences',
@@ -14,7 +14,7 @@ export const ui: Record<Locale, UiDictionary> = {
     hero: {
       greeting: 'Bonjour, je suis',
       tagline:
-        'Je conçois et développe des expériences web rapides, accessibles et agréables à utiliser.',
+        'Depuis Merzouga, je crée des sites et des outils de réservation pour les entreprises locales et les agences de voyage.',
       availability: 'Ouvert aux opportunités',
       basedIn: 'Merzouga, Maroc',
       scroll: 'Défiler',
@@ -55,7 +55,7 @@ export const ui: Record<Locale, UiDictionary> = {
       },
     },
     cta: {
-      viewWork: "Voir mon parcours",
+      viewWork: "Voir mes projets",
       contact: 'Me contacter',
       resume: 'Télécharger le CV',
       github: 'GitHub',
@@ -96,7 +96,7 @@ export const ui: Record<Locale, UiDictionary> = {
   },
   en: {
     nav: {
-      home: 'Home',
+      home: 'Home', projects: 'Projects', services: 'Services',
       about: 'About',
       experience: 'Experience',
       skills: 'Skills',
@@ -107,7 +107,7 @@ export const ui: Record<Locale, UiDictionary> = {
     hero: {
       greeting: 'Hello, I am',
       tagline:
-        'I design and build fast, accessible and genuinely enjoyable web experiences.',
+        'Based in Merzouga, I build websites and booking tools for local businesses and travel teams.',
       availability: 'Open to opportunities',
       basedIn: 'Merzouga, Morocco',
       scroll: 'Scroll',
@@ -148,7 +148,7 @@ export const ui: Record<Locale, UiDictionary> = {
       },
     },
     cta: {
-      viewWork: 'View my journey',
+      viewWork: 'View projects',
       contact: 'Get in touch',
       resume: 'Download resume',
       github: 'GitHub',

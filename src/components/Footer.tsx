@@ -28,7 +28,7 @@ export function Footer() {
             />
           </span>
           <span className="font-display text-sm font-semibold tracking-tight text-white">
-            {profile.firstName}
+            ALIXFANA
             <span className="text-sand-300">.</span>
           </span>
         </a>

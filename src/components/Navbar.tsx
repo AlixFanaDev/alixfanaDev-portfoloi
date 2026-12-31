@@ -9,7 +9,7 @@ import { useActiveSection } from '@/hooks/useActiveSection'
 import { useScrollLock, useScrolled } from '@/hooks/useScrollState'
 import { useI18n } from '@/i18n/useI18n'
 
-const navIds = [...sections.map((s) => s.id)]
+const navIds = ['home', ...sections.map((s) => s.id)]
 
 export function Navbar() {
   const { t, locale, toggleLocale } = useI18n()
@@ -54,13 +54,13 @@ export function Navbar() {
               />
             </span>
             <span className="hidden font-display text-sm font-semibold tracking-tight text-white sm:block">
-              {profile.firstName}
+              ALIXFANA
               <span className="text-sand-300">.</span>
             </span>
           </a>
 
-          <ul className="hidden items-center gap-1 lg:flex">
-            {sections.map((section) => {
+          <ul className="hidden items-center gap-1 xl:flex">
+            {sections.filter(s => !['education','languages'].includes(s.id)).map((section) => {
               const isActive = active === section.id
               return (
                 <li key={section.id} className="relative">
@@ -117,7 +117,7 @@ export function Navbar() {
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}
-              className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/4 text-white transition-colors hover:border-sand-400/40 lg:hidden"
+              className="grid h-9 w-9 place-items-center rounded-full border border-white/10 bg-white/4 text-white transition-colors hover:border-sand-400/40 xl:hidden"
               aria-label={open ? t.a11y.closeMenu : t.a11y.toggleMenu}
               aria-expanded={open}
               aria-controls="mobile-menu"
@@ -132,7 +132,7 @@ export function Navbar() {
         {open ? (
           <motion.div
             id="mobile-menu"
-            className="fixed inset-0 z-40 lg:hidden"
+            className="fixed inset-0 z-40 xl:hidden"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -150,7 +150,7 @@ export function Navbar() {
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -16, opacity: 0 }}
               transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-              className="absolute inset-x-4 top-20 rounded-3xl border border-white/10 bg-ink-900/95 p-5 shadow-2xl shadow-black/50"
+              className="absolute inset-x-4 top-20 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-3xl border border-white/10 bg-ink-900/95 p-5 shadow-2xl shadow-black/50"
             >
               <ul className="flex flex-col gap-1">
                 {sections.map((section, index) => (

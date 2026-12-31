@@ -11,7 +11,7 @@ export function Education() {
 
   return (
     <Section id="education">
-      <SectionHeading
+      <SectionHeading id="education-title"
         eyebrow={t.sections.education}
         title={t.headings.education.title}
         description={t.headings.education.body}
