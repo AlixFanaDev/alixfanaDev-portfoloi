@@ -59,6 +59,7 @@ export function Projects() {
       image: 'musti.webp',
       tech: 'HTML · CSS · JavaScript',
       repo: 'mustitarguimoroccotours',
+      live: 'https://www.mustitarguimoroccotours.com/',
       body: fr
         ? 'Un catalogue multilingue pour choisir une ville de départ, comparer les itinéraires et contacter un guide local.'
         : 'A multilingual tour catalog where visitors can choose a departure city, compare itineraries and contact a local guide.',
@@ -112,14 +113,20 @@ export function Projects() {
             <h3>{p.name}</h3>
             <p>{p.body}</p>
             {p.repo ? (
-              <a
-                href={profile.links.github + '/' + p.repo}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {fr ? 'Voir le code sur GitHub' : 'View code on GitHub'}{' '}
-                <ArrowUpRight />
-              </a>
+              <div className="mt-auto flex flex-wrap gap-x-6">
+                {p.live && (
+                  <a href={p.live} target="_blank" rel="noopener noreferrer">
+                    {fr ? 'Voir le site' : 'Visit website'} <ArrowUpRight />
+                  </a>
+                )}
+                <a
+                  href={profile.links.github + '/' + p.repo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {fr ? 'Code sur GitHub' : 'GitHub source'} <ArrowUpRight />
+                </a>
+              </div>
             ) : p.image === 'grid.webp' ? (
               <a href={instagram} target="_blank" rel="noopener noreferrer">
                 {fr ? 'Voir sur Instagram' : 'View on Instagram'}{' '}
