@@ -222,7 +222,7 @@ def gen_cv():
     subtitle("ISTA Errachidia  |  Juin 2026  |  En cours")
     y -= 4
     body("Baccalaureat scientifique - Sciences de la Vie et de la Terre", bold=True, size=10)
-    subtitle("Lycée Chahid My Taib Ben My Lkbir, Jorf  |  Juin 2021")
+    subtitle("Lycée Chahid My Taib Ben My Lkbir, Jorf  |  Juin 2019")
 
     # ---- SKILLS ----
     section("Competences")
