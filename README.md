@@ -1,32 +1,46 @@
-# React + TypeScript + Vite
+# ALIXFANA portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+The portfolio of Abdelali Ait-Hammi, a full stack developer in Merzouga, Morocco. The site is in French and English.
 
-Currently, two official plugins are available:
+[Visit the live site ↗](https://alixfanana-dev-portfolio.vercel.app/)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## What's inside
 
-## React Compiler
+- **Selected work:** projects with links to their source code or live site.
+- **Erg Chebbi trip planner:** a prototype where visitors choose a duration, group size and date to preview an inquiry. It does not make a booking.
+- **Project brief:** a form that prepares a message the visitor can send by email or WhatsApp. It needs no backend.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Built with
 
-## Expanding the Oxlint configuration
+React 19, TypeScript, Vite, Tailwind CSS 4 and Framer Motion. Oxlint checks the code, and the site is hosted on Vercel.
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+## Run it locally
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+You need Node.js 20.19 or later in the 20.x line, or 22.12 and above.
+
+```bash
+git clone https://github.com/AlixFanaDev/alixfanaDev-portfoloi.git
+cd alixfanaDev-portfoloi
+npm install
+npm run dev
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Checks types and builds the site into `dist/` |
+| `npm run lint` | Runs Oxlint |
+| `npm run preview` | Serves the production build locally |
+
+## Where to edit
+
+| Path | Contents |
+| --- | --- |
+| `src/data/` | Profile details, experience, education, skills and interface text |
+| `src/components/` | Page sections, including projects and the brief form in `Portfolio.tsx` |
+| `src/i18n/` | Language switching |
+| `public/` | Images, icons and the CV |
+
+## Contact
+
+[LinkedIn](https://www.linkedin.com/in/abdelali-ait-hammi-8a6505379/) · [Instagram](https://www.instagram.com/alixfanadev/) · [Send a project brief](https://alixfanana-dev-portfolio.vercel.app/#brief)
